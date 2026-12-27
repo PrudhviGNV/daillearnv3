@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DialLearn</string>
+    <string name="accessibility_service_label">DialLearn Kids Lock</string>
+    <string name="accessibility_service_desc">Locks selected apps every 2 minutes with interactive Telugu learning games, visible 10-digit English-spoken phone number keypad, and zero blocked-app audio.</string>
+    <string name="widget_name">DL Status (Parent 1-Tap)</string>
+    <string name="widget_desc">Subtle parent widget. Tap ONLY the hidden top-right corner dot to toggle lock ON/OFF in 1 tap.</string>
+</resources>

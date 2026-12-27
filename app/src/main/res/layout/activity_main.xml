@@ -1,0 +1,894 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oled_bg"
+    android:orientation="vertical">
+
+    <!-- Compact 1-Line Top Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingTop="14dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="10dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="DialLearn v3"
+            android:textColor="@color/oled_text_primary"
+            android:textSize="21sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTopStatusBadge"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_oled_chip"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            android:text="OFF"
+            android:textColor="@color/oled_text_secondary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnPreviewLock"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:text="Test"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Scrollable Tab Content Area -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="16dp">
+
+            <!-- TAB 0: HOME -->
+            <LinearLayout
+                android:id="@+id/tabHome"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <!-- Master Toggle Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvMasterStatus"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Child Lock: OFF"
+                                android:textColor="@color/oled_text_primary"
+                                android:textSize="18sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvMasterHint"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Locks selected apps every 2 mins · Zero audio leak"
+                                android:textColor="@color/oled_text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switchMaster"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="12dp"
+                        android:layout_marginBottom="12dp"
+                        android:background="@color/oled_border" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="1-Tap Stealth Home Widget"
+                                android:textColor="@color/oled_text_primary"
+                                android:textSize="14sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:id="@+id/tvWidgetDesc"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Main body dead · Tap top-right dot to toggle"
+                                android:textColor="@color/oled_text_secondary"
+                                android:textSize="12sp" />
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPinWidget"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Add Widget" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Quick Test Specific Game Card -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Quick Try Any Learning Mode"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTryPhone"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:text="📞 Phone"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTryTrace"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="6dp"
+                            android:layout_weight="1"
+                            android:text="✏️ Trace"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTryGame"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="🎮 Random"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Live 10-Digit Mastery Heatmap -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="10-Digit Mastery Heatmap"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvLadderStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="Auto-Ladder: 2 digits blank (advances every 3 clean unlocks)"
+                        android:textColor="@color/oled_text_secondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:id="@+id/heatmapContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:orientation="horizontal" />
+
+                    <TextView
+                        android:id="@+id/tvProgressSummary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:text="Today: 0 unlocks · Total: 0 · Streak: 0"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Locked Apps Shortcut -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_oled_card"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Locked Apps"
+                            android:textColor="@color/oled_text_primary"
+                            android:textSize="15sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/tvLockedAppsCount"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 apps selected"
+                            android:textColor="@color/oled_text_secondary"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnChooseApps"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Select Apps" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 1: SKILLS & FAMILY -->
+            <LinearLayout
+                android:id="@+id/tabSkills"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Phone Numbers + Custom Photo & Voice -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="Family Phone Cards"
+                            android:textColor="@color/oled_text_primary"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnAddNumber"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="+ Add" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/phoneCardsContainer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchEmergencyCards"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Emergency Stories (100, 108, 101)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchRotateNumbers"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Rotate all family numbers"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Child Name & Home City Safety Profile -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Child Safety Profile (For Name &amp; City Games)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etChildName"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_oled_chip"
+                        android:hint="Child's Name (e.g. AARYA)"
+                        android:inputType="textCapCharacters"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="@color/oled_text_primary"
+                        android:textColorHint="@color/oled_text_secondary"
+                        android:textSize="14sp" />
+
+                    <EditText
+                        android:id="@+id/etHomeCity"
+                        android:layout_width="match_parent"
+                        android:layout_height="44dp"
+                        android:layout_marginBottom="8dp"
+                        android:background="@drawable/bg_oled_chip"
+                        android:hint="Home City / Town (e.g. Gudivada)"
+                        android:inputType="textCapWords"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        android:textColor="@color/oled_text_primary"
+                        android:textColorHint="@color/oled_text_secondary"
+                        android:textSize="14sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSaveProfile"
+                        style="@style/Widget.Material3.Button.TonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Save Safety Profile" />
+                </LinearLayout>
+
+                <!-- Interactive Skill Mixer -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Skill Mixer (Beyond Phone Numbers)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvPhoneWeightLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:text="Phone Number Priority: 60%"
+                        android:textColor="@color/accent_cyan"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/seekPhoneWeight"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:max="10"
+                        android:progress="6" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillCount"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🥭 Pop-to-Count &amp; Puppy Math" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillPattern"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🚂 Pattern Detective (ABAB Trains)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillTrace"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="✏️ Finger-Tracing (A-Z, 0-9, Shapes)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillNameSafety"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🛡️ Name Builder, City &amp; Street Safety" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillPhonics"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🔤 Phonics &amp; Opposites (I Spy)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillEyeRest"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🦉 Eye-Rest Owl (10s Eye Break)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillShakePuppy"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🐶 Shake to Wake Puppy (Sensor)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/swSkillBlowCandles"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🎂 Blow Out Candles (Mic / Tap)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 2: INTERACTIVE WALLPAPERS & LEARNING CURVE -->
+            <LinearLayout
+                android:id="@+id/tabThemes"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Interactive Wallpaper Picker -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Interactive Kid Wallpapers"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:text="Tapping anywhere on the lock sky pops stars, clouds, bubbles &amp; fireflies"
+                        android:textColor="@color/oled_text_secondary"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/cardThemeSpace"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp" android:layout_weight="1"
+                            android:background="@drawable/bg_oled_chip"
+                            android:gravity="center" android:orientation="vertical" android:padding="8dp">
+                            <ImageView android:layout_width="match_parent" android:layout_height="84dp"
+                                android:contentDescription="Space" android:scaleType="centerCrop" android:src="@drawable/wp_space" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="🚀 Space Stars"
+                                android:textColor="@color/oled_text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardThemeMeadow"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_oled_chip"
+                            android:gravity="center" android:orientation="vertical" android:padding="8dp">
+                            <ImageView android:layout_width="match_parent" android:layout_height="84dp"
+                                android:contentDescription="Meadow" android:scaleType="centerCrop" android:src="@drawable/wp_meadow" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="🌈 Meadow Clouds"
+                                android:textColor="@color/oled_text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="horizontal">
+
+                        <LinearLayout
+                            android:id="@+id/cardThemeOcean"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp" android:layout_weight="1"
+                            android:background="@drawable/bg_oled_chip"
+                            android:gravity="center" android:orientation="vertical" android:padding="8dp">
+                            <ImageView android:layout_width="match_parent" android:layout_height="84dp"
+                                android:contentDescription="Ocean" android:scaleType="centerCrop" android:src="@drawable/wp_ocean" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="🌊 Ocean Bubbles"
+                                android:textColor="@color/oled_text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:id="@+id/cardThemeSafari"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:background="@drawable/bg_oled_chip"
+                            android:gravity="center" android:orientation="vertical" android:padding="8dp">
+                            <ImageView android:layout_width="match_parent" android:layout_height="84dp"
+                                android:contentDescription="Safari" android:scaleType="centerCrop" android:src="@drawable/wp_safari" />
+                            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp" android:text="🦁 Safari Fireflies"
+                                android:textColor="@color/oled_text_primary" android:textSize="12sp" android:textStyle="bold" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPickCustomWallpaper"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:layout_weight="1"
+                            android:text="🖼️ Custom Gallery Photo"
+                            android:textSize="12sp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnClearCustomWallpaper"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Reset"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Learning Curve Settings -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:text="Phone Number Learning Mode"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgLearningMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="vertical">
+
+                        <RadioButton android:id="@+id/rbLadder" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Auto-Ladder (Starts 2 blank -> grows to all 10)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbGuided" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Guided (Ghost digits + glowing next key)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbHint" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Hint Mode (Blank boxes + 5s auto-nudge)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbMemory" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Memory Master (Pure 10-digit recall)" android:textColor="@color/oled_text_primary" />
+                    </RadioGroup>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchMusicalNotes"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🎹 Musical Xylophone Notes on Keypad" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchGreenCall"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="📞 Green Call Button Finale" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchCountdownPill"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="⏰ 10-Second Soft Heads-Up Pill" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchToddlerFriendly"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="💛 Toddler-Friendly Errors (Keep progress)" android:textColor="@color/oled_text_primary" android:textSize="13sp" />
+                </LinearLayout>
+
+                <!-- Bedtime Sleepy Moon Mode -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchBedtime"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="🌙 Phone Is Sleepy (Bedtime / Daily Cap)" android:textColor="@color/oled_text_primary" android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/tvBedtimeDesc"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Sleeps after 9:00 PM or 20 unlocks/day"
+                        android:textColor="@color/oled_text_secondary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- TAB 3: SETUP & SYSTEM -->
+            <LinearLayout
+                android:id="@+id/tabSetup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <!-- Permissions Checklist -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:text="Required Permissions (One-Time)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPermAccessibility"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:gravity="start|center_vertical"
+                        android:text="1. Enable Accessibility Service" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPermOverlay"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:gravity="start|center_vertical"
+                        android:text="2. Allow Display Over Other Apps" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPermBattery"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp" android:gravity="start|center_vertical"
+                        android:text="3. Disable Battery Optimization" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnTestVoice"
+                            style="@style/Widget.Material3.Button.TonalButton"
+                            android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp" android:layout_weight="1"
+                            android:text="🔊 Test Voice" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnInstallTts"
+                            style="@style/Widget.Material3.Button.OutlinedButton"
+                            android:layout_width="wrap_content" android:layout_height="wrap_content"
+                            android:text="TTS Pack" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- Timer, Voice, Grouping & Widget Controls -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_oled_card"
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
+                    <TextView
+                        android:id="@+id/tvIntervalLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Auto-Lock Every: 2 minutes (strict wall-clock)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <SeekBar
+                        android:id="@+id/seekInterval"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:max="14"
+                        android:progress="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Voice Style (Numbers Always English 0-9)"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgVoiceMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="vertical">
+
+                        <RadioButton android:id="@+id/rbVoiceBilingual" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="తెలుగు Prompts + English Numbers (0-9)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbVoiceEnglish" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="English Only (Prompts + Numbers)" android:textColor="@color/oled_text_primary" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Home Widget Anti-Kid Mode"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgWidgetMode"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="10dp"
+                        android:orientation="vertical">
+
+                        <RadioButton android:id="@+id/rbWidgetCorner" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Secret Corner 1-Tap (Main body dead)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbWidgetBiometric" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Fingerprint 1-Tap" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbWidgetDirect" android:layout_width="match_parent" android:layout_height="wrap_content"
+                            android:text="Stealth Full 1-Tap" android:textColor="@color/oled_text_primary" />
+                    </RadioGroup>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Digit Grouping"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <RadioGroup
+                        android:id="@+id/rgGrouping"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="8dp"
+                        android:orientation="horizontal">
+
+                        <RadioButton android:id="@+id/rbGroup55" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="5 - 5 (Indian)" android:textColor="@color/oled_text_primary" />
+                        <RadioButton android:id="@+id/rbGroup334" android:layout_width="0dp" android:layout_height="wrap_content"
+                            android:layout_weight="1" android:text="3 - 3 - 4" android:textColor="@color/oled_text_primary" />
+                    </RadioGroup>
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/switchProtectSettings"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Protect Android Settings while lock is ON"
+                        android:textColor="@color/oled_text_primary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+        </FrameLayout>
+    </ScrollView>
+
+    <!-- Slim OLED 4-Tab Bottom Navigation Bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="58dp"
+        android:background="@color/oled_surface"
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/navHome"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:background="@drawable/bg_nav_active"
+            android:gravity="center" android:text="🏠 Home"
+            android:textColor="@color/accent_cyan" android:textSize="12sp" android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navSkills"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:gravity="center" android:text="🎯 Skills"
+            android:textColor="@color/oled_text_secondary" android:textSize="12sp" android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navThemes"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:gravity="center" android:text="🎨 Themes"
+            android:textColor="@color/oled_text_secondary" android:textSize="12sp" android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/navSetup"
+            android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+            android:gravity="center" android:text="⚙ Setup"
+            android:textColor="@color/oled_text_secondary" android:textSize="12sp" android:textStyle="bold" />
+    </LinearLayout>
+</LinearLayout>

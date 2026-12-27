@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OLED Parent Dashboard Palette -->
+    <color name="oled_bg">#070A10</color>
+    <color name="oled_surface">#111827</color>
+    <color name="oled_surface_elevated">#1E293B</color>
+    <color name="oled_border">#283548</color>
+    <color name="oled_text_primary">#F8FAFC</color>
+    <color name="oled_text_secondary">#94A3B8</color>
+
+    <!-- Kid Interactive Glass Palette -->
+    <color name="glass_card_bg">#E6FFFFFF</color>
+    <color name="glass_key_bg">#F2FFFFFF</color>
+    <color name="kid_text_primary">#0F172A</color>
+    <color name="kid_text_secondary">#475569</color>
+    <color name="kid_text_ghost">#94A3B8</color>
+
+    <!-- Accents & Chunk Colors -->
+    <color name="accent_cyan">#38BDF8</color>
+    <color name="accent_amber">#F59E0B</color>
+    <color name="accent_amber_light">#FEF3C7</color>
+    <color name="accent_indigo">#6366F1</color>
+    <color name="chunk_a_bg">#E0F2FE</color>
+    <color name="chunk_a_stroke">#38BDF8</color>
+    <color name="chunk_b_bg">#FFEDD5</color>
+    <color name="chunk_b_stroke">#FB923C</color>
+    <color name="chunk_c_bg">#F3E8FF</color>
+    <color name="chunk_c_stroke">#A855F7</color>
+
+    <!-- Status -->
+    <color name="success_green">#16A34A</color>
+    <color name="success_green_light">#DCFCE7</color>
+    <color name="error_red">#EF4444</color>
+    <color name="error_red_light">#FEE2E2</color>
+    <color name="warn_yellow">#EAB308</color>
+
+    <!-- Stealth Widget -->
+    <color name="widget_bg">#D91E293B</color>
+    <color name="widget_text">#CBD5E1</color>
+    <color name="widget_dot_on">#22C55E</color>
+    <color name="widget_dot_off">#64748B</color>
+</resources>

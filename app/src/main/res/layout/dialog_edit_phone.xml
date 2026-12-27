@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Built-in Avatar Style (dad / mom / grandpa)"
+        android:textSize="12sp"
+        android:textColor="@color/oled_text_secondary" />
+
+    <EditText
+        android:id="@+id/etAvatarKey"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="dad"
+        android:inputType="text" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Telugu Name (spoken aloud, e.g. నాన్న / అమ్మ)"
+        android:textSize="12sp"
+        android:textColor="@color/oled_text_secondary" />
+
+    <EditText
+        android:id="@+id/etNameTe"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="నాన్న"
+        android:inputType="text" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="English Name (e.g. Dad / Mom)"
+        android:textSize="12sp"
+        android:textColor="@color/oled_text_secondary" />
+
+    <EditText
+        android:id="@+id/etNameEn"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Dad"
+        android:inputType="text" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="10-Digit Phone Number"
+        android:textSize="12sp"
+        android:textColor="@color/oled_text_secondary" />
+
+    <EditText
+        android:id="@+id/etPhoneNumber"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="9876543210"
+        android:inputType="number"
+        android:maxLength="10" />
+</LinearLayout>

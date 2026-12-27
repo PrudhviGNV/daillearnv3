@@ -1,0 +1,411 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/lockRootFrame"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Layer 1: Full-screen 60fps Interactive Animated Wallpaper (Tappable!) -->
+    <com.diallearn.app.InteractiveWallpaperView
+        android:id="@+id/interactiveWallpaper"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Layer 2: Foreground Learning UI -->
+    <LinearLayout
+        android:id="@+id/lockMainContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="28dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="18dp">
+
+        <!-- Frosted Glass Header Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_glass_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <ImageView
+                android:id="@+id/ivCardPhoto"
+                android:layout_width="58dp"
+                android:layout_height="58dp"
+                android:contentDescription="Card avatar"
+                android:scaleType="centerCrop"
+                android:src="@drawable/art_dad" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tvCardTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="నాన్న (Dad)"
+                    android:textColor="@color/kid_text_primary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvCardMeaning"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="నాన్న ఫోన్ నంబర్ కొట్టు!"
+                    android:textColor="@color/kid_text_secondary"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnSingRhythm"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginEnd="4dp"
+                android:background="@drawable/bg_digit_active"
+                android:gravity="center"
+                android:text="🎵"
+                android:textSize="18sp" />
+
+            <!-- Subtle Parent Override (3-sec hold) -->
+            <TextView
+                android:id="@+id/btnParentLongPress"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:alpha="0.35"
+                android:gravity="center"
+                android:text="⚙"
+                android:textColor="@color/kid_text_secondary"
+                android:textSize="18sp" />
+        </LinearLayout>
+
+        <!-- PANEL A: Phone Number / Emergency Keypad Module -->
+        <LinearLayout
+            android:id="@+id/panelPhoneMode"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- Stepping-Stone Mascot Progress Row -->
+            <LinearLayout
+                android:id="@+id/mascotTrackRow"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="6dp"
+                android:paddingEnd="6dp">
+
+                <TextView
+                    android:id="@+id/tvMascotRunner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🚀"
+                    android:textSize="20sp" />
+
+                <ProgressBar
+                    android:id="@+id/pbDigitJourney"
+                    style="?android:attr/progressBarStyleHorizontal"
+                    android:layout_width="0dp"
+                    android:layout_height="10dp"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:max="10"
+                    android:progress="0"
+                    android:progressTint="@color/accent_amber" />
+
+                <TextView
+                    android:id="@+id/tvMascotGoal"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="⭐"
+                    android:textSize="20sp" />
+            </LinearLayout>
+
+            <!-- Visible Chunked Digit Slots -->
+            <LinearLayout
+                android:id="@+id/digitRowsContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:orientation="vertical" />
+
+            <!-- Feedback + Hint Row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:gravity="center"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/tvFeedback"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_glass_card"
+                    android:gravity="center"
+                    android:padding="6dp"
+                    android:text="నంబర్ కొట్టు · Tap sky for magic ✨"
+                    android:textColor="@color/kid_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnHint"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_digit_active"
+                    android:gravity="center"
+                    android:paddingStart="12dp"
+                    android:paddingEnd="12dp"
+                    android:text="💡 హెల్ప్"
+                    android:textColor="@color/kid_text_primary"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+            </LinearLayout>
+
+            <!-- Green Call Finale Button (Shown after all digits entered!) -->
+            <LinearLayout
+                android:id="@+id/callFinaleContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvCallFinalePrompt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="16dp"
+                    android:background="@drawable/bg_glass_card"
+                    android:paddingStart="18dp"
+                    android:paddingTop="10dp"
+                    android:paddingEnd="18dp"
+                    android:paddingBottom="10dp"
+                    android:text="ఇప్పుడు గ్రీన్ బటన్ నొక్కు!"
+                    android:textColor="@color/kid_text_primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/btnGreenCall"
+                    android:layout_width="220dp"
+                    android:layout_height="96dp"
+                    android:background="@drawable/bg_btn_call_green"
+                    android:gravity="center"
+                    android:text="📞  CALL"
+                    android:textColor="#FFFFFF"
+                    android:textSize="32sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <!-- Oversized Tactile 3x4 Keypad -->
+            <LinearLayout
+                android:id="@+id/keypadContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <!-- Row 1 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/key1" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="1" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key2" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="2" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key3" android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="3" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Row 2 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/key4" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="4" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key5" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="5" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key6" android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="6" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Row 3 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/key7" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="7" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key8" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="8" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/key9" android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="9" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                </LinearLayout>
+
+                <!-- Row 4 -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="0dp"
+                    android:layout_weight="1"
+                    android:orientation="horizontal">
+
+                    <TextView android:id="@+id/keySpeak" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_action"
+                        android:gravity="center" android:text="🔊" android:textSize="28sp" />
+                    <TextView android:id="@+id/key0" android:layout_width="0dp" android:layout_height="match_parent" android:layout_marginEnd="10dp"
+                        android:layout_weight="1" android:background="@drawable/bg_key_glass"
+                        android:gravity="center" android:text="0" android:textColor="@color/kid_text_primary"
+                        android:textSize="32sp" android:textStyle="bold" />
+                    <TextView android:id="@+id/keyBack" android:layout_width="0dp" android:layout_height="match_parent"
+                        android:layout_weight="1" android:background="@drawable/bg_key_action"
+                        android:gravity="center" android:text="⌫" android:textColor="@color/kid_text_primary"
+                        android:textSize="28sp" android:textStyle="bold" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- PANEL B: Interactive Skill Arena (Count, Math, Patterns, Name, Phonics, Safety, Tracing, Sensors, Bedtime) -->
+        <LinearLayout
+            android:id="@+id/panelSkillArena"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_glass_card"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:padding="16dp"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tvArenaPrompt"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:textColor="@color/kid_text_primary"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <!-- Dynamic Interactive Stage (Pop items, Patterns, Name tiles, Owl, Puppy, Candles) -->
+            <LinearLayout
+                android:id="@+id/arenaStageContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="12dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical" />
+
+            <!-- Finger-Tracing Canvas (Shown only for TRACING skill) -->
+            <com.diallearn.app.TracingCanvasView
+                android:id="@+id/tracingCanvas"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_marginBottom="8dp"
+                android:layout_weight="1"
+                android:visibility="gone" />
+
+            <!-- Choices / Answer Row -->
+            <LinearLayout
+                android:id="@+id/arenaChoicesContainer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:orientation="horizontal" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Layer 3: Celebration Overlay -->
+    <LinearLayout
+        android:id="@+id/celebrationOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#F2DCFCE7"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="28dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/ivCelebratePhoto"
+            android:layout_width="116dp"
+            android:layout_height="116dp"
+            android:contentDescription="Celebration star"
+            android:scaleType="centerCrop"
+            android:src="@drawable/art_star" />
+
+        <TextView
+            android:id="@+id/tvCelebrateTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="శభాష్!"
+            android:textColor="@color/success_green"
+            android:textSize="38sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvCelebrateSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:gravity="center"
+            android:text="ఇది నాన్న ఫోన్ నంబర్!"
+            android:textColor="@color/kid_text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

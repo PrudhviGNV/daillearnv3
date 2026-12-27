@@ -1,0 +1,71 @@
+name: Build DialLearn v3 APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v5
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Accept Android SDK Licenses
+        run: |
+          yes | "${ANDROID_HOME}/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+
+      - name: Setup Gradle 8.9
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '8.9'
+
+      - name: Optional Release Keystore Setup
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            echo "$KEYSTORE_BASE64" | base64 --decode > app/release.jks
+            printf 'storeFile=release.jks\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' \
+              "$KEYSTORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > key.properties
+            echo "Release keystore configured."
+          else
+            echo "No release keystore secret set; using installable fallback signing."
+          fi
+
+      - name: Run Unit Tests
+        run: gradle testDebugUnitTest --stacktrace
+
+      - name: Build Release & Debug APKs
+        run: gradle assembleRelease assembleDebug --stacktrace
+
+      - name: Prepare Direct Download APKs
+        run: |
+          cp app/build/outputs/apk/release/app-release.apk DialLearn-v3.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk DialLearn-v3.0-debug.apk
+          ls -lh DialLearn-v3.0-*.apk
+
+      - name: Upload Release APK (Direct Download, No Zip)
+        uses: actions/upload-artifact@v7
+        with:
+          path: DialLearn-v3.0-release.apk
+          archive: false
+          retention-days: 30
+
+      - name: Upload Debug APK (Direct Download, No Zip)
+        uses: actions/upload-artifact@v7
+        with:
+          path: DialLearn-v3.0-debug.apk
+          archive: false
+          retention-days: 30
